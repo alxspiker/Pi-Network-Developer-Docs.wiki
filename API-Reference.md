@@ -47,7 +47,6 @@ This endpoint provides verified Pioneer information associated with the provided
 * **Get Pioneer Username:** Access the Pioneer's Pi Network username (if the `username` scope was granted during authentication).
 
 **Example Code (Python)**
-
 ```python
 import requests
 
@@ -65,6 +64,36 @@ else:
     print(response.text) 
 ```
 
+**Example Code: (JavaScript)**
+```javascript
+const baseUrl = "https://api.minepi.com/v2";
+const accessToken = "accessToken_Obtained_from_App_Frontend"; 
+
+async function fetchPioneerData() {
+  try {
+    const response = await fetch(`${baseUrl}/me`, {
+      headers: {
+        Authorization: `Bearer ${accessToken}` 
+      }
+    });
+
+    if (response.ok) {
+      const userDTO = await response.json();
+      console.log("Success!");
+      console.log("Pioneer UID:", userDTO.uid);
+      console.log("Pioneer Username:", userDTO.username); // If 'username' scope was granted
+    } else {
+      console.error("Error:", response.status, response.statusText);
+    }
+  } catch (error) {
+    console.error("Error fetching Pioneer data:", error);
+  }
+}
+
+// Call the function to fetch data
+fetchPioneerData(); 
+```
+
 # /payments
 
 These endpoints provide information and allow management of payments within your app.  **Important:** Use the client-side Pi SDK to initiate new payments. 
@@ -77,8 +106,7 @@ These endpoints provide information and allow management of payments within your
 
 **Important Note:** It sounds like there might be additional endpoints nested under `/payments` for actions like approving or canceling. If so, please provide those specifics so we can create documentation tailored to them.  
 
-**Example Code (Python: Getting Payments)** 
-
+**Example Code (Python)** 
 ```python
 import requests
 
@@ -94,6 +122,36 @@ if response.status_code == 200:
 else:
     print("Error:", response.status_code)
     print(response.text) 
+```
+
+**Example Code (JavaScript)**
+```javascript
+async function fetchPayments() {
+  const serverApiKey = "your_server_api_key";
+
+  try {
+    const response = await fetch(`${baseUrl}/payments`, {
+      headers: {
+        Authorization: `Key ${serverApiKey}`,
+      },
+    });
+
+    if (response.ok) {
+      const payments = await response.json();
+      console.log("Success! Retrieved Payments:");
+      payments.forEach((payment) => {
+        console.log(payment.identifier, payment.status);
+      });
+    } else {
+      console.error("Error:", response.status, response.statusText);
+    }
+  } catch (error) {
+    console.error("Error fetching payments:", error);
+  }
+}
+
+// Call the function to fetch payments
+fetchPayments();
 ```
 
 # /payments/{payment_id}/approve
@@ -112,7 +170,6 @@ This endpoint enables server-side approval of a pending Pi payment, a required s
 * **Asynchronous Process:** Approving a payment on the server side does not instantly complete the transaction. The Pioneer must still confirm it within the Pi Browser.
 
 **Example Code (Python)**
-
 ```python
 import requests
 
@@ -133,6 +190,37 @@ def handle_payment_approval(payment_id):
 handle_payment_approval(payment_id) 
 ```
 
+**Example Code: (JavaScript)**
+```javascript
+const baseUrl = "https://api.minepi.com/v2";
+const serverApiKey = "your_server_api_key";
+
+async function handlePaymentApproval(paymentId) {
+  try {
+    const response = await fetch(`${baseUrl}/payments/${paymentId}/approve`, {
+      method: "POST",
+      headers: {
+        Authorization: `Key ${serverApiKey}`,
+      },
+    });
+
+    if (response.ok) {
+      console.log("Payment approved on server!");
+      // Potentially update your application's UI or database
+    } else {
+      console.error("Error approving payment:", response.status, response.statusText);
+      const errorText = await response.text(); // Get error message from response
+      console.error(errorText); 
+    }
+  } catch (error) {
+    console.error("Error handling payment approval:", error);
+  }
+}
+
+// ... (Inside your code handling the 'onReadyForServerApproval' callback) 
+handlePaymentApproval(payment_id);  // Assuming you have the payment_id
+```
+
 # /payments/{payment_id}/complete
 
 This endpoint finalizes a Pi payment on the server side by providing the blockchain transaction ID (txID). This marks the payment process as fully completed.
@@ -150,7 +238,6 @@ This endpoint finalizes a Pi payment on the server side by providing the blockch
 3. **Call Endpoint:**  Use this endpoint, providing the `payment_id` and `txID` to signal completion to the Pi Network servers. 
 
 **Example Code (Python)**
-
 ```python
 import requests
 
@@ -170,6 +257,39 @@ def complete_payment(payment_id, txid):
 # ... (Inside your code handling the 'onReadyForServerCompletion' callback) 
 ```
 
+**Example Code (JavaScript)**
+```javascript
+const baseUrl = "https://api.minepi.com/v2";
+const serverApiKey = "your_server_api_key";
+
+async function completePayment(paymentId, txid) {
+  try {
+    const response = await fetch(`${baseUrl}/payments/${paymentId}/complete`, {
+      method: "POST",
+      headers: {
+        Authorization: `Key ${serverApiKey}`,
+        "Content-Type": "application/json" 
+      },
+      body: JSON.stringify({ txid }) 
+    });
+
+    if (response.ok) {
+      console.log("Payment successfully completed!");
+    } else {
+      console.error("Error completing payment:", response.status, response.statusText);
+      const errorText = await response.text();
+      console.error(errorText);
+    }
+  } catch (error) {
+    console.error("Error completing payment:", error);
+  }
+}
+
+// ... (Inside your code handling the 'onReadyForServerCompletion' callback)
+// Assuming you receive both paymentId and txid from the callback
+completePayment(paymentId, txid); 
+```
+
 # /payments/{payment_id}/cancel
 
 This endpoint allows you to cancel a pending or approved Pi payment from your server.
@@ -186,7 +306,6 @@ This endpoint allows you to cancel a pending or approved Pi payment from your se
 * **Reasons for Cancelling:** Consider the scenarios where you might need to cancel a payment from the server-side (e.g., inventory changes, Pioneer-initiated cancellation).
 
 **Example Code (Python)**
-
 ```python
 import requests
 
@@ -205,6 +324,36 @@ def cancel_payment(payment_id):
 # ... (Example usage within your application's logic)
 ```
 
+**Example Code (JavaScript)**
+```javascript
+const baseUrl = "https://api.minepi.com/v2";
+const serverApiKey = "your_server_api_key";
+
+async function cancelPayment(paymentId) {
+  try {
+    const response = await fetch(`${baseUrl}/payments/${paymentId}/cancel`, {
+      method: "POST",
+      headers: {
+        Authorization: `Key ${serverApiKey}`,
+      },
+    });
+
+    if (response.ok) {
+      console.log("Payment successfully cancelled!");
+    } else {
+      console.error("Error cancelling payment:", response.status, response.statusText);
+      const errorText = await response.text();
+      console.error(errorText); 
+    }
+  } catch (error) {
+    console.error("Error handling payment cancellation:", error);
+  }
+}
+
+// ... (Example usage within your application's logic)
+cancelPayment(payment_id); // Assuming you have the payment_id
+```
+
 # /payments/incomplete_server_payments
 
 This endpoint retrieves a list of payments that are awaiting server-side completion (i.e., awaiting the `txID` to be provided).
@@ -221,7 +370,6 @@ This endpoint retrieves a list of payments that are awaiting server-side complet
 * **Error Recovery:** If your application experiences an error or interruption, you can use this endpoint to resume the completion process for pending payments.
 
 **Example Code (Python)**
-
 ```python
 import requests
 
@@ -238,4 +386,39 @@ if response.status_code == 200:
 else:
     print("Error fetching incomplete payments:", response.status_code)
     print(response.text) 
+```
+
+**Example Code (JavaScript)**
+```javascript
+const baseUrl = "https://api.minepi.com/v2";
+const serverApiKey = "your_server_api_key";
+
+async function fetchIncompletePayments() {
+  try {
+    const response = await fetch(`${baseUrl}/payments/incomplete_server_payments`, {
+      method: "GET", // It's a GET request to fetch data
+      headers: {
+        Authorization: `Key ${serverApiKey}`,
+      },
+    });
+
+    if (response.ok) {
+      const incompletePayments = await response.json();
+      for (const payment of incompletePayments) {
+        // Assuming you have the txID for each payment (e.g., stored in a database)
+        const paymentTxId = retrieveTxIdForPayment(payment.identifier); // Placeholder - replace with your logic
+        completePayment(payment.identifier, paymentTxId);
+      }
+    } else {
+      console.error("Error fetching incomplete payments:", response.status, response.statusText);
+      const errorText = await response.text();
+      console.error(errorText); 
+    }
+  } catch (error) {
+    console.error("Error handling incomplete payments:", error);
+  }
+}
+
+// Call the function to start the process
+fetchIncompletePayments();
 ```
