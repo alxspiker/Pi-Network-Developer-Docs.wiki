@@ -16,3 +16,8 @@
 * [**Mainnet vs. Testnet**](Mainnet-VS-Testnet)
 * [**Chat Room for your App**](Chat-Room-for-Apps)
 * [**Payments Overview and Workflow**](Payments-Overview-and-Workflow)
+
+**Terms**
+
+* [Developer](https://socialchain.app/developer_terms)
+* [Social Chain](https://socialchain.app/tos)
