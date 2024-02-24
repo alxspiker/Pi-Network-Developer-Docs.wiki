@@ -1,4 +1,4 @@
-# Pi-Developer Documentation
+# Pi-Developer-Handbook
 
 Comprehensive documentation and development resources for building robust applications on the Pi Network. Enhance your understanding of Pi's APIs, SDK, and best practices to create seamless user experiences.
 
