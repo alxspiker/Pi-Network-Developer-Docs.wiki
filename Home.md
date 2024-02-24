@@ -6,8 +6,8 @@ Let's build great Pi Network applications together!
 
 ## Quick Links
 
-* **Pi Network API Documentation:** Explore API endpoints for managing pioneer data, payments, and more [API Reference](../API-Reference)
-* **Pi App Platform SDK Guide:** Learn to integrate Pi functionality directly into your app [Platform SDK](../SDK-Reference)
+* **Pi Network API Documentation:** Explore API endpoints for managing pioneer data, payments, and more [API Reference](API-Reference)
+* **Pi App Platform SDK Guide:** Learn to integrate Pi functionality directly into your app [Platform SDK](SDK-Reference)
 * **Development Checklist:**  Follow our checklist for a smooth development process [Checklist](#getting-started-checklist)
 
 ## Example Projects (Will be replaced)
