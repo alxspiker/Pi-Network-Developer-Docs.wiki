@@ -13,4 +13,5 @@
 
 * [**Mainnet vs. Testnet**](Mainnet-VS-Testnet)
 * [**What is PiNet?**](What-is-PiNet%3F)
+* [**What is PiWallet?**](What-is-PiWallet%3F)
 * [**Chat Room for your App**](Chat-Room-for-Apps)
