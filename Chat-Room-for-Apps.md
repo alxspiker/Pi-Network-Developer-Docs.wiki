@@ -1,0 +1,2 @@
+Chat Rooms for Community Apps
+One goal of Pi is to create a seamless experience for users and developers. Developers need a way to connect with Pioneers and chat with them to get valuable feedback, learn what their users want, and grow app use. As a response to Developers’ requests and to support this need, Developers of approved applications have the ability to connect with Pioneers by opening a Public Chat Room in the Pi Chats.
