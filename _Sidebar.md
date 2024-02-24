@@ -21,3 +21,8 @@
 
 * [Developer](https://socialchain.app/developer_terms)
 * [Social Chain](https://socialchain.app/tos)
+
+**White Paper**
+
+* [Original](https://minepi.com/white-paper/)
+* [Updated](https://pinetwork-official.medium.com/pi-whitepaper-chapters-mainnet-token-model-mining-and-roadmap-19f4a6774e71)
