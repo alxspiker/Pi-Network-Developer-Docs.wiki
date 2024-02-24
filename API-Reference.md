@@ -15,10 +15,10 @@ All API requests require either an Access Token (Bearer Token) or a Server API K
 
 * **Access Token (Bearer Token):** Used for endpoints that require user-specific data. 
    * Include in the header: `Authorization: Bearer YOUR_ACCESS_TOKEN`
-   * See [Authorization: Access Token](docs/authorization/AccessToken.md) 
+   * See [Authorization: Access Token](Authorization#access-token-bearer-token) 
 * **Server API Key:** Used for endpoints with app-level data.
    * Include in the header: `Authorization: YOUR_API_KEY`
-   * See [Authorization: Key](docs/authorization/Key.md)
+   * See [Authorization: Key](Authorization#server-api-key-authorization-key)
 
 # /me
 
@@ -26,9 +26,9 @@ This endpoint provides verified Pioneer information associated with the provided
 
 **URL:** GET https://api.minepi.com/v2/me
 
-**Authorization:** Access Token (Bearer Token) [See Access Token Documentation](../authorization/AccessToken.md)
+**Authorization:** Access Token (Bearer Token) [See Access Token Documentation](Authorization#access-token-bearer-token)
 
-**Returns:** UserDTO object [See UserDTO Documentation](../types/UserDTO.md)
+**Returns:** UserDTO object [See UserDTO Documentation](Types#userdto-object)
 
 **Purpose**
 
@@ -89,9 +89,9 @@ These endpoints provide information and allow management of payments within your
 
 **Base URL:** https://api.minepi.com/v2/payments 
 
-**Authorization:** Server API Key (Key Authorization) [See Documentation](../authorization/Key.md)
+**Authorization:** Server API Key (Key Authorization) [See Documentation](Authorization#server-api-key-authorization-key)
 
-**Returns:**  PaymentDTO object [See Documentation](../types/PaymentDTO.md)
+**Returns:**  PaymentDTO object [See Documentation](Types#paymentdto-object)
 
 **Important Note:** It sounds like there might be additional endpoints nested under `/payments` for actions like approving or canceling. If so, please provide those specifics so we can create documentation tailored to them.  
 
@@ -149,9 +149,9 @@ This endpoint enables server-side approval of a pending Pi payment, a required s
 
 **URL:** POST https://api.minepi.com/v2/payments/{payment_id}/approve
 
-**Authorization:** Server API Key (Key Authorization) [See Documentation](../authorization/Key.md)
+**Authorization:** Server API Key (Key Authorization) [See Documentation](Authorization#server-api-key-authorization-key)
 
-**Returns:** PaymentDTO object [See Documentation](../types/PaymentDTO.md)
+**Returns:** PaymentDTO object [See Documentation](Types#paymentdto-object)
 
 **Important Notes**
 
@@ -216,9 +216,9 @@ This endpoint finalizes a Pi payment on the server side by providing the blockch
 
 **URL:** POST https://api.minepi.com/v2/payments/{payment_id}/complete
 
-**Authorization:** Server API Key (Key Authorization) [See Documentation](../authorization/Key.md)
+**Authorization:** Server API Key (Key Authorization) [See Documentation](Authorization#server-api-key-authorization-key)
 
-**Returns:** PaymentDTO object [See Documentation](../types/PaymentDTO.md)
+**Returns:** PaymentDTO object [See Documentation](Types#paymentdto-object)
 
 **Workflow**
 
@@ -285,9 +285,9 @@ This endpoint allows you to cancel a pending or approved Pi payment from your se
 
 **URL:** POST https://api.minepi.com/v2/payments/{payment_id}/cancel
 
-**Authorization:** Server API Key (Key Authorization) [See Documentation](../authorization/Key.md)
+**Authorization:** Server API Key (Key Authorization) [See Documentation](Authorization#server-api-key-authorization-key)
 
-**Returns:** PaymentDTO object [See Documentation](../types/PaymentDTO.md)
+**Returns:** PaymentDTO object [See Documentation](Types#paymentdto-object)
 
 **Important Notes**
 
@@ -349,9 +349,9 @@ This endpoint retrieves a list of payments that are awaiting server-side complet
 
 **URL:** GET https://api.minepi.com/v2/payments/incomplete_server_payments
 
-**Authorization:** Server API Key (Key Authorization) [See Documentation](../authorization/Key.md)
+**Authorization:** Server API Key (Key Authorization) [See Documentation](Authorization#server-api-key-authorization-key)
 
-**Returns:** An array of PaymentDTO objects [See Documentation](../types/PaymentDTO.md)
+**Returns:** An array of PaymentDTO objects [See Documentation](Types#paymentdto-object)
 
 **Typical Use Cases**
 
