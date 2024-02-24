@@ -2,6 +2,8 @@
 
 Comprehensive documentation and development resources for building robust applications on the Pi Network. Enhance your understanding of Pi's APIs, SDK, and best practices to create seamless user experiences.
 
+Let's build great Pi Network applications together!
+
 ## Quick Links
 
 * **Pi Network API Documentation:** Explore API endpoints for managing pioneer data, payments, and more [Server API](api-reference.md)
@@ -11,8 +13,6 @@ Comprehensive documentation and development resources for building robust applic
 ## Example Projects (Will be replaced)
 * [Basic Login and Pay](examples/basic-login-and-pay/)
 * [python-login-pay-subscriptions](examples/python-login-pay-subscriptions/)
-
-Let's build great Pi Network applications together!
 
 # Getting Started Checklist
 
