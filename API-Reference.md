@@ -154,7 +154,7 @@ async function fetchPayments() {
 fetchPayments();
 ```
 
-# /payments/{payment_id}/approve
+# /payments/approve
 
 This endpoint enables server-side approval of a pending Pi payment, a required step before the Pioneer can finalize the transaction on the blockchain.
 
@@ -221,7 +221,7 @@ async function handlePaymentApproval(paymentId) {
 handlePaymentApproval(payment_id);  // Assuming you have the payment_id
 ```
 
-# /payments/{payment_id}/complete
+# /payments/complete
 
 This endpoint finalizes a Pi payment on the server side by providing the blockchain transaction ID (txID). This marks the payment process as fully completed.
 
@@ -290,7 +290,7 @@ async function completePayment(paymentId, txid) {
 completePayment(paymentId, txid); 
 ```
 
-# /payments/{payment_id}/cancel
+# /payments/cancel
 
 This endpoint allows you to cancel a pending or approved Pi payment from your server.
 
