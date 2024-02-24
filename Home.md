@@ -21,21 +21,22 @@ Follow these steps to register, configure, and launch your Pi Network app.
 ## 1. Registering for an Account and Initial Setup
 
 1. **Download the Pi App:**
-   * Google Play Store Link
-   * Apple App Store Link
+   * Google Play Store [Link](https://play.google.com/store/apps/details?id=com.blockchainvault)
+   * Apple App Store [Link](https://apps.apple.com/us/app/pi-network/id1445472541)
 
-2. **Register for an account:** Use my referral code (insert code here) to get 1 Pi and support this project!
+2. **Register for an account:**
+   * Use a referral code. You can find them online.
 
 3. **Download and Sign into the Pi Browser:**
-   * See our video tutorial...
-   * Google Play Store Link
-   * Apple App Store Link
+   * See our video tutorial [Link](https://youtu.be/q8R_-R8Wkls?t=64)
+   * Google Play Store [Link](https://play.google.com/store/apps/details?id=pi.browser)
+   * Apple App Store [Link](https://apps.apple.com/us/app/pi-browser/id1560911608)
 
 4. **Verify Email Address:** (Required)
    * Enter the Pi Mining App, click the ‘☰’ menu, and select "Profile". 
 
 5. **Register your App and Configure Hosting:**
-   * Enter App Name, Description, and select the Network (See our Pi Mainnet vs Testnet Page).
+   * Enter App Name, Description, and select the Network ([See our Pi Mainnet vs Testnet Page](Mainnet-VS-Testnet)).
    * Set up hosting on a third-party provider or Pi Network's Pi Engine.
 
 6. **Create a Wallet:** 
@@ -69,4 +70,4 @@ Follow these steps to register, configure, and launch your Pi Network app.
 ## 3. Special Considerations
 
 * **Mainnet Payments:** A migrated wallet is required on the user's end.
-* **Developer Terms of Service:** Ensure your app stays compliant. 
+* **Developer Terms of Service:** [Ensure your app stays compliant.](https://socialchain.app/developer_terms)
