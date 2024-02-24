@@ -2,7 +2,7 @@
 
 This document outlines the structure of the PaymentDTO object returned by Pi Network API calls related to payments.
 
-## Data Structure
+**Data Structure**
 
 ```javascript
 type AuthResult = {
@@ -18,7 +18,7 @@ type AuthResult = {
 
 This document outlines the structure of the PaymentDTO object returned by Pi Network API calls related to payments.
 
-## Data Structure
+**Data Structure**
 
 ```javascript
 type PaymentDTO = {
@@ -53,7 +53,7 @@ type PaymentDTO = {
 
 This document defines the structure of the UserDTO object returned by Pi Network API endpoints that provide Pioneer information.
 
-## Data Structure
+**Data Structure**
 
 ```javascript
 type UserDTO = {
