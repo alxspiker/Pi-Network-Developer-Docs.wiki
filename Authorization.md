@@ -1,4 +1,4 @@
-## Access Token (Bearer Token)
+# Access Token (Bearer Token)
 
 API calls requiring Pioneer-specific data use Access Tokens obtained via the Pi App Platform SDK's `Pi.Authenticate` function. Include the token in the Authorization header:
 
@@ -64,7 +64,7 @@ AuthResults{
 
 **Important:** Use the verified `uid` from the `/me` endpoint, *not* the initial `uid` returned by `Pi.Authenticate`.
 
-## Server API Key (Authorization Key)
+# Server API Key (Authorization Key)
 
 Certain API calls require authorization from your app's server-side for security reasons. To use a Server API Key:
 
