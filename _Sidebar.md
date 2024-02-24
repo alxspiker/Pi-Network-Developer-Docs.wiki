@@ -1,6 +1,6 @@
 **NAVIGATION**
 
-* [**Getting Started**](/)
+* [**Getting Started**](../)
 * [**Authorization**](Authorization)
 
 **REFERENCES**
