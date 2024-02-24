@@ -1,10 +1,10 @@
 **NAVIGATION**
 
 * [**Getting Started**](../wiki)
-* [**Authorization**](Authorization)
 
 **REFERENCES**
 
+* [**Authorization**](Authorization)
 * [**API**](API-Reference)
 * [**SDK**](SDK-Reference)
 * [**Data Types**](Types)
