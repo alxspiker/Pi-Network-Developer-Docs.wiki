@@ -1,6 +1,7 @@
 **NAVIGATION**
 
 * [**Getting Started**](../wiki)
+* [**Community Support**](Community-Support)
 
 **REFERENCES**
 
