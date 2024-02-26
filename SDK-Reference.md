@@ -64,7 +64,10 @@ Functions and Methods
     *   **Parameters:**
         *   `scopes`: An array of scopes to request.
         *   `callback`: A callback function that is called with the error and result of the authentication.
-    *   **Returns:** A promise that resolves to an object containing the user's data and an access token.
+    *   **Returns:** A promise that resolves to an object containing the user's data and an access token also known as an [AuthResult](Types#authresult-object) Object.
+    ```json
+    {"user":{"uid":"15f41f2c-bcab-4e74-adfe-e7db5e5eb90e","credentials":{"scopes":["payments","platform"],"valid_until":{"timestamp":1709007140,"iso8601":"2024-02-27T04:12:20Z"}}},"accessToken":"O3lh7kbpc-oG-FhY4TXXMF1ABjdMOxvKJd-uFx_HL50"}
+    ```
 *   `Pi.Error.auth(errorMessage)`: Reports an authentication error to the Pi Network platform.
     *   **Parameters:**
         *   `errorMessage`: The error message to report.
@@ -77,9 +80,15 @@ Functions and Methods
 *   `Pi.checkUserHasMiningApp()`: Checks if the user has the Pi Mining App installed.
     *   **Parameters:** None
     *   **Returns:** A promise that resolves to a boolean indicating whether the user has the Pi Mining App installed.
+    ```json
+    {"userHasMiningApp":true}
+    ```
 *   `Pi.checkUserHasPiBrowser()`: Checks if the user has the Pi Browser installed.
     *   **Parameters:** None
     *   **Returns:** A promise that resolves to a boolean indicating whether the user has the Pi Browser installed.
+    ```json
+    {"userHasPiBrowser":true}
+    ```
 
 **Clipboard**
 
@@ -99,7 +108,7 @@ Functions and Methods
             * ```onReadyForServerCompletion: function(paymentId, txid) { /* ... */ }```
             * ```onCancel: function(paymentId) { /* ... */ }```
             * ```onError: function(error, payment) { /* ... */ }```
-    *   **Returns:** A promise that resolves to a [PaymentDTO Object](Types#paymentdto-object).
+    *   **Returns:** A promise that resolves to a [PaymentDTO](Types#paymentdto-object) Object.
 *   `Pi.Payments.preparePaymentFlow(paymentData)`: Prepares a payment flow.
     *   **Parameters:**
         *   `paymentData`: The payment data.
@@ -124,6 +133,9 @@ Functions and Methods
 *   `Pi.getPiHostAppInfo()`: Gets information about the Pi host app.
     *   **Parameters:** None
     *   **Returns:** A promise that resolves to an object containing the information about the Pi host app.
+    ```json
+    {"hostApp":"pi-browser","appVersion":"1.8.0","os":"android","osVersion":"33","webviewVersion":"121.0"}
+    ```
 
 **Initialization**
 
@@ -137,6 +149,9 @@ Functions and Methods
 *   `Pi.nativeFeaturesList()`: Gets a list of the native features that are supported by the SDK.
     *   **Parameters:** None
     *   **Returns:** A promise that resolves to a list of the native features that are supported by the SDK.
+    ```
+    inline_media,request_permission,ad_network
+    ```
 
 **User Actions**
 
