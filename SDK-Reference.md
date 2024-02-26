@@ -19,7 +19,7 @@ Installation
 
 To install the Pi Network SDK, add the following script tag to your HTML document:
 ```html
-    <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
 ```
 
 Usage
@@ -27,18 +27,18 @@ Usage
 
 Once the SDK is installed, you can initialize Pi:
 ```javascript
-    Pi.init({ version: "2.0", sandbox: false }); //Set sandbox to true if deploying in a sandbox enviroment
+Pi.init({ version: "2.0", sandbox: false }); //Set sandbox to true if deploying in a sandbox enviroment
 ```
 
 The `Pi` class provides a number of methods that can be used to interact with Pi Network. For example, to authenticate a user, you can use the `authenticate` method:
 ```javascript
-    Pi.authenticate(['payments'], (error, result) => {
-      if (error) {
+Pi.authenticate(['payments'], (error, result) => {
+    if (error) {
         // Handle the error
-      } else {
+    } else {
         // The user has been authenticated
-      }
-    });
+    }
+});
 ```
 
 Sandbox Environment
@@ -200,69 +200,69 @@ const scopes = ['payments'];
 function onIncompletePaymentFound(payment) { /* ... */ };
 
 Pi.authenticate(scopes, onIncompletePaymentFound).then(function(auth) {
-  console.log(`Hi there! You're ready to make payments!`);
+    console.log(`Hi there! You're ready to make payments!`);
 }).catch(function(error) {
-  console.error(error);
+    console.error(error);
 });
 ```
 
 **Create a payment:**
 ```javascript
-    Pi.Payments.createPayment({
-      amount: 100,
-      currency: 'USD',
-      description: 'Test payment'
-    }, (error, result) => {
-      if (error) {
+Pi.Payments.createPayment({
+    amount: 100,
+    currency: 'USD',
+    description: 'Test payment'
+}, (error, result) => {
+    if (error) {
         // Handle the error
-      } else {
+    } else {
         // The payment has been created
-      }
-    });
+    }
+});
 ```
 
 **Open a conversation:**
 ```javascript
-    Pi.openConversation('1234567890', (error) => {
-      if (error) {
+Pi.openConversation('1234567890', (error) => {
+    if (error) {
         // Handle the error
-      } else {
+    } else {
         // The conversation has been opened
-      }
-    });
+    }
+});
 ```
 
 **Open a share dialog:**
 ```javascript
-    Pi.openShareDialog(
-      'Share this awesome content!',
-      'This is some great content that you should check out.'
-    );
+Pi.openShareDialog(
+    'Share this awesome content!',
+    'This is some great content that you should check out.'
+);
 ```
 
 **Open a URL in the system browser:**
 ```javascript
-    Pi.openUrlInSystemBrowser('https://minepi.com');
+Pi.openUrlInSystemBrowser('https://minepi.com');
 ```
 
 **Request a permission:**
 ```javascript
-    Pi.requestPermission('storage', (hasPermission) => {
-      if (hasPermission) {
+Pi.requestPermission('storage', (hasPermission) => {
+    if (hasPermission) {
         // The permission has been granted
-      } else {
+    } else {
         // The permission has been denied
-      }
-    });
+    }
+});
 ```
 
 **Scan a QR code:**
 ```javascript
-    Pi.scanQrCode((error, result) => {
-      if (error) {
+Pi.scanQrCode((error, result) => {
+    if (error) {
         // Handle the error
-      } else {
+    } else {
         // The QR code has been scanned
-      }
-    });
+    }
+});
 ```
