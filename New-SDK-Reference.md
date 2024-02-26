@@ -6,7 +6,7 @@
 <li sandboxuid="0"><a href="#Usage" sandboxuid="0">Usage</a></li>
 <li sandboxuid="0"><a href="#Sandbox-Environment" sandboxuid="0">Sandbox Environment</a></li>
 <li sandboxuid="0"><a href="#Functions-and-Methods" sandboxuid="0">Functions and Methods</a></li>
-<li sandboxuid="0"><a href="#code-examples" sandboxuid="0">Functions and Methods</a></li>
+<li sandboxuid="0"><a href="#code-examples" sandboxuid="0">Code Examples</a></li>
 </ul>
 <h2 sandboxuid="0">Introduction</h2>
 <p sandboxuid="0">The Pi Network SDK is a JavaScript library that allows developers to integrate Pi Network features into their web applications. The SDK provides a set of methods that can be used to authenticate users, create payments, open share dialogs, and more.</p>
