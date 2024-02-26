@@ -32,12 +32,16 @@ Pi.init({ version: "2.0", sandbox: false }); //Set sandbox to true if deploying 
 
 The `Pi` class provides a number of methods that can be used to interact with Pi Network. For example, to authenticate a user, you can use the `authenticate` method:
 ```javascript
-Pi.authenticate(['payments'], (error, result) => {
-    if (error) {
-        // Handle the error
-    } else {
-        // The user has been authenticated
-    }
+// Authenticate the user, and get permission to request payments from them:
+const scopes = ['payments'];
+
+// Read more about this callback in the SDK reference:
+function onIncompletePaymentFound(payment) { /* ... */ };
+
+Pi.authenticate(scopes, onIncompletePaymentFound).then(function(auth) {
+    console.log(`Hi there! You're ready to make payments!`);
+}).catch(function(error) {
+    console.error(error);
 });
 ```
 
