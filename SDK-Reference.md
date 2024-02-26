@@ -90,6 +90,16 @@ Functions and Methods
 
 **Payments**
 
+*   `Pi.createPayment(paymentData)`: Prepares a payment flow.
+    *   **Parameters:**
+        *   `paymentData`: The payment data.
+        *   `callbacks`: The payment data.
+            * **Callbacks you need to implement:**
+            * ```onReadyForServerApproval: function(paymentId) { /* ... */ }```
+            * ```onReadyForServerCompletion: function(paymentId, txid) { /* ... */ }```
+            * ```onCancel: function(paymentId) { /* ... */ }```
+            * ```onError: function(error, payment) { /* ... */ }```
+    *   **Returns:** A promise that resolves to a [PaymentDTO Object](Types#paymentdto-object).
 *   `Pi.Payments.preparePaymentFlow(paymentData)`: Prepares a payment flow.
     *   **Parameters:**
         *   `paymentData`: The payment data.
