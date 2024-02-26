@@ -66,7 +66,7 @@ Functions and Methods
         *   `callback`: A callback function that is called with the error and result of the authentication.
     *   **Returns:** A promise that resolves to an object containing the user's data and an access token also known as an [AuthResult](Types#authresult-object) Object.
     ```json
-    {"user":{"uid":"15f41f2c-bcab-4e74-adfe-e7db5e5eb90e","credentials":{"scopes":["payments","platform"],"valid_until":{"timestamp":1709007140,"iso8601":"2024-02-27T04:12:20Z"}}},"accessToken":"O3lh7kbpc-oG-FhY4TXXMF1ABjdMOxvKJd-uFx_HL50"}
+    {"user":{"uid":"userid","credentials":{"scopes":["payments","platform"],"valid_until":{"timestamp":1709007140,"iso8601":"2024-02-27T04:12:20Z"}}},"accessToken":"accessToken"}
     ```
 *   `Pi.Error.auth(errorMessage)`: Reports an authentication error to the Pi Network platform.
     *   **Parameters:**
