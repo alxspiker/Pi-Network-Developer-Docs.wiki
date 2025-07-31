@@ -72,6 +72,23 @@ Functions and Methods
     ```json
     {"user":{"uid":"userid","credentials":{"scopes":["payments","platform"],"valid_until":{"timestamp":1709007140,"iso8601":"2024-02-27T04:12:20Z"}}},"accessToken":"accessToken"}
     ```
+    *   **⚠️ Hybrid App Best Practice:** Always check if the user is in Pi Browser before calling authenticate to avoid scary popups in regular browsers:
+    ```javascript
+    // ✅ Good: Check Pi Browser first
+    const isPiBrowser = await detectPiBrowser(); // See Pi Browser Detection guide
+    if (!isPiBrowser) {
+      // Show fallback UI instead
+      showPiBrowserPrompt();
+      return;
+    }
+    // Only authenticate when in Pi Browser and user initiates
+    const auth = await Pi.authenticate(['payments'], onIncompletePaymentFound);
+    
+    // ❌ Bad: Don't call on page load
+    // This creates scary popups in regular browsers
+    Pi.authenticate(['payments'], onIncompletePaymentFound);
+    ```
+    *   **See Also:** [Pi Browser Detection Guide](Pi-Browser-Detection) for complete hybrid app implementation
 *   `Pi.Error.auth(errorMessage)`: Reports an authentication error to the Pi Network platform.
     *   **Parameters:**
         *   `errorMessage`: The error message to report.
@@ -140,6 +157,25 @@ Functions and Methods
     ```json
     {"hostApp":"pi-browser","appVersion":"1.8.0","os":"android","osVersion":"33","webviewVersion":"121.0"}
     ```
+
+**Pi Browser Detection**
+
+*   `Pi.getPiHostAppInfo()`: The primary method for detecting Pi Browser in hybrid applications.
+    *   **Use Case:** Check if `result.hostApp === "pi-browser"` to determine if the user is in Pi Browser
+    *   **Best Practice:** Use with Promise.race() and timeout for reliable detection
+    *   **Example:**
+    ```javascript
+    const timeout = new Promise(resolve => setTimeout(() => resolve("timeout"), 3000));
+    try {
+      const result = await Promise.race([window.Pi.getPiHostAppInfo(), timeout]);
+      const isPiBrowser = result?.hostApp === "pi-browser";
+    } catch (e) {
+      // Fallback to User-Agent detection
+      const isPiBrowser = navigator.userAgent.toLowerCase().includes("pibrowser");
+    }
+    ```
+    *   **Hybrid App Pattern:** Essential for building apps that work in both Web2 and Web3 environments
+    *   **See Also:** [Pi Browser Detection Guide](Pi-Browser-Detection) for complete implementation examples
 
 **Initialization**
 
@@ -220,15 +256,76 @@ Functions and Methods
 Code Examples
 -------------
 
-**Authenticate a user:**
+**Hybrid App Authentication (Recommended):**
 ```javascript
-// Authenticate the user, and get permission to request payments from them:
-const scopes = ['payments'];
+// ✅ Modern hybrid app approach
+async function initializeApp() {
+  // 1. Detect Pi Browser first
+  const isPiBrowser = await detectPiBrowser();
+  
+  if (!isPiBrowser) {
+    // Show fallback UI for regular browsers
+    document.getElementById('app').innerHTML = `
+      <div class="fallback-message">
+        <h3>Pi Features Available in Pi Browser</h3>
+        <p>For full functionality, open this app in Pi Browser:</p>
+        <a href="https://pinet.com/YOUR_APP_LINK" class="pi-button">
+          Open in Pi Browser
+        </a>
+      </div>
+    `;
+    return;
+  }
 
-// Read more about this callback in the SDK reference:
-function onIncompletePaymentFound(payment) { /* ... */ };
+  // 2. Only show Pi features when in Pi Browser
+  showPiFeatures();
+}
 
-Pi.authenticate(scopes, onIncompletePaymentFound).then(function(auth) {
+// User-initiated authentication (no scary popups)
+async function handleLogin() {
+  try {
+    const scopes = ['payments'];
+    const auth = await Pi.authenticate(scopes, onIncompletePaymentFound);
+    console.log('Authentication successful:', auth);
+    updateUIForLoggedInUser(auth);
+  } catch (error) {
+    console.error('Authentication failed:', error);
+  }
+}
+
+// Pi Browser detection helper
+async function detectPiBrowser() {
+  const timeout = new Promise(resolve => 
+    setTimeout(() => resolve("timeout"), 3000)
+  );
+
+  try {
+    if (window?.Pi?.getPiHostAppInfo) {
+      const result = await Promise.race([
+        window.Pi.getPiHostAppInfo(),
+        timeout,
+      ]);
+      return result?.hostApp === "pi-browser";
+    }
+  } catch (e) {
+    console.warn("Pi SDK detection failed", e);
+  }
+
+  // Fallback detection
+  const ua = navigator?.userAgent?.toLowerCase() || "";
+  return ua.includes("pibrowser") || document.referrer.includes("minepi.com");
+}
+
+function onIncompletePaymentFound(payment) {
+  // Handle incomplete payments
+  console.log("Incomplete payment found:", payment);
+}
+```
+
+**Legacy Authentication (Not Recommended):**
+```javascript
+// ❌ Old approach - causes popups in regular browsers
+Pi.authenticate(['payments'], onIncompletePaymentFound).then(function(auth) {
     console.log(`Hi there! You're ready to make payments!`);
 }).catch(function(error) {
     console.error(error);

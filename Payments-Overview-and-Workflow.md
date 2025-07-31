@@ -6,6 +6,62 @@
 * They ensure synchronization between your app, the Pi blockchain, and Pi servers.
 * They provide a secure framework for developers, confirming that Pioneers have actually completed transactions.
 
+## 🔄 Hybrid App Support
+
+**Important:** Pi Payments only work within Pi Browser. For hybrid applications that support both Web2 and Web3 environments:
+
+* **Detect Pi Browser first** using [Pi Browser Detection](Pi-Browser-Detection) guide
+* **Show payment options only in Pi Browser** - hide payment buttons in regular browsers
+* **Provide fallback UI** for non-Pi Browser users (QR codes, Pi Browser download links, etc.)
+* **Never call payment methods** in regular browsers to avoid errors
+
+### Hybrid Payment Example
+
+```javascript
+// ✅ Hybrid payment approach
+async function initializePayments() {
+  const isPiBrowser = await detectPiBrowser();
+  
+  if (!isPiBrowser) {
+    // Show fallback UI
+    document.getElementById('payment-section').innerHTML = `
+      <div class="payment-fallback">
+        <h3>Payments available in Pi Browser</h3>
+        <img src="/qr-code.png" alt="Scan with Pi Browser" />
+        <p>Scan this QR code with Pi Browser to make payments</p>
+        <a href="https://pinet.com/YOUR_APP">Open in Pi Browser</a>
+      </div>
+    `;
+    return;
+  }
+
+  // Only show payment buttons in Pi Browser
+  showPaymentOptions();
+}
+
+async function handlePayment() {
+  // This function only gets called in Pi Browser
+  const payment = await Pi.createPayment({
+    amount: 1.0,
+    memo: "Payment for premium features",
+    metadata: { itemId: "premium_upgrade" },
+  }, {
+    onReadyForServerApproval: function(paymentId) {
+      // Send to your server for approval
+    },
+    onReadyForServerCompletion: function(paymentId, txid) {
+      // Send to your server for completion
+    },
+    onCancel: function(paymentId) {
+      console.log("Payment cancelled:", paymentId);
+    },
+    onError: function(error, payment) {
+      console.error("Payment error:", error);
+    }
+  });
+}
+```
+
 **Payment Flow: Key Phases**
 
 1. **Creation and Server-Side Approval**

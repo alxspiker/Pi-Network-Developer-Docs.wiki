@@ -8,6 +8,9 @@
 * [**Authorization**](Authorization)
 * [**API**](API-Reference)
 * [**SDK**](SDK-Reference)
+* [**Pi Browser Detection**](Pi-Browser-Detection)
+* [**Migration Guide**](Migration-Guide)
+* [**Examples**](Examples)
 * [**Data Types**](Types)
 
 **TOPICS**

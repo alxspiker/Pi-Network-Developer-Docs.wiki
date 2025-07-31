@@ -1,5 +1,72 @@
 # PiNet
-Is a platform that allows anyone to browse, view and share select Pi Apps on any browser of their choice and on any device, bridging the gap between the Web2 and Web3 world and improving accessibility to the Pi ecosystem for Pioneers and non-Pioneers alike.
+Is a platform that# PiNet User Flow
+
+With the new **hybrid app architecture**, PiNet applications can provide a much better user experience:
+
+## Traditional Flow (Old Approach)
+While the PiNet user may view Pi apps without logging into their Pi account, the user will be blocked from the application at the point in the application where the Pi SDK is required for interaction. This means that once the application invokes Pi.authenticate the user's experience will end.
+
+## Modern Hybrid Flow (New Approach) ✅
+**Recommended:** Applications using [Pi Browser Detection](Pi-Browser-Detection) can now provide graceful experiences:
+
+### For PiNet Users (Regular Browsers):
+- **Browse freely** through app content and features
+- **See fallback UI** instead of broken functionality when Pi features are needed
+- **Get clear guidance** on how to access Pi features via Pi Browser
+- **No scary authentication popups** that break the experience
+
+### For Pi Browser Users:
+- **Full Pi Network integration** with authentication and payments
+- **Seamless experience** with all Pi SDK features working normally
+- **Proper authentication flows** initiated by user interaction
+
+## Implementation Example
+
+```javascript
+// Modern hybrid approach for PiNet compatibility
+async function initializeApp() {
+  const isPiBrowser = await detectPiBrowser();
+  
+  if (!isPiBrowser) {
+    // PiNet user - show enhanced fallback experience
+    showPiNetExperience();
+  } else {
+    // Pi Browser user - enable full Pi features
+    enableFullPiExperience();
+  }
+}
+
+function showPiNetExperience() {
+  // Show app content that works for everyone
+  showAppContent();
+  
+  // Replace Pi-specific features with helpful messaging
+  document.getElementById('login-section').innerHTML = `
+    <div class="pinet-message">
+      <h3>Login with Pi Account</h3>
+      <p>To access your Pi account and make payments:</p>
+      <a href="https://pinet.com/YOUR_APP" class="pi-button">
+        Continue in Pi Browser
+      </a>
+    </div>
+  `;
+}
+```
+
+This approach ensures PiNet users have a **meaningful experience** while encouraging them to use Pi Browser for full functionality.
+
+## Benefits for Developers
+
+* **Better conversion rates** - Users aren't blocked by broken authentication
+* **Improved accessibility** - App works for everyone, with enhanced features for Pi users  
+* **Professional experience** - No confusing popups or broken functionality
+* **Future-proof** - Ready for Pi Network's mainstream adoption
+
+## See Also
+
+* [Pi Browser Detection](Pi-Browser-Detection) - Complete implementation guide
+* [Migration Guide](Migration-Guide) - Update existing apps to hybrid architecture
+* [Examples](Examples) - Working code samplesows anyone to browse, view and share select Pi Apps on any browser of their choice and on any device, bridging the gap between the Web2 and Web3 world and improving accessibility to the Pi ecosystem for Pioneers and non-Pioneers alike.
 
 ## What Is PiNet
 For developers, share and show your app through PiNet to onboard non-Pioneer users to your app. Nearly any Mainnet Ecosystem app found on the Pi Browser now has the potential to be accessible on Chrome, Safari, Brave, and any other conventional internet browser that conforms to the standard http protocol.
