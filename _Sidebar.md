@@ -1,14 +1,7 @@
-# 🧭 Pi Developer Navigat## 🌟 **Platform Features**
-- [**🌍 What is PiNet?**](What-is-PiNet%3F) - Cross-platform app accessibility
-- [**💳 What is PiWallet?**](What-is-PiWallet%3F) - Pi Network wallet integration
-- [**💰 Payments Overview**](Payments-Overview-and-Workflow) - Transaction handling guide
-- [**💬 Chat Rooms for Apps**](Chat-Room-for-Apps) - Community engagement features
+# 🧭 Pi Developer Navigation
 
----
-
-## ⚙️ **Environment & Deployment**
-- [**🔄 Mainnet vs. Testnet**](Mainnet-VS-Testnet) - Environment selection guide## 🚀 **Getting Started**
-- [**🏠 Home**](../wiki) - Complete developer handbook  
+## 🚀 **Getting Started**
+- [**🏠 Home**](Home) - Complete developer handbook  
 - [**🆘 Community Support**](Community-Support) - Get help from Pi developers
 
 ---
@@ -29,15 +22,15 @@
 ---
 
 ## 🌟 **Platform Features**
-- [**🌍 What is PiNet?**](What-is-PiNet%3F) - Cross-platform app accessibility
-- [**💳 What is PiWallet?**](What-is-PiWallet%3F) - Pi Network wallet integration
-- [**� Payments Overview**](Payments-Overview-and-Workflow) - Transaction handling guide
+- [**🌍 What is PiNet?**](What-is-PiNet) - Cross-platform app accessibility
+- [**💳 What is PiWallet?**](What-is-PiWallet) - Pi Network wallet integration
+- [**💰 Payments Overview**](Payments-Overview-and-Workflow) - Transaction handling guide
 - [**💬 Chat Rooms for Apps**](Chat-Room-for-Apps) - Community engagement features
 
 ---
 
 ## ⚙️ **Environment & Deployment**
-- [**� Mainnet vs. Testnet**](Mainnet-VS-Testnet) - Environment selection guide
+- [**🔄 Mainnet vs. Testnet**](Mainnet-VS-Testnet) - Environment selection guide
 
 ---
 
