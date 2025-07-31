@@ -1,53 +1,230 @@
-# Pi Network SDK Examples
+# 💻 Pi Network SDK Examples
 
-This page contains updated examples that demonstrate best practices for Pi Network SDK integration, including proper Pi Browser detection for hybrid applications.
+<div align="center">
+  <strong>Production-ready code samples for Pi Network integration</strong>
+  <br><br>
+  Modern examples featuring hybrid app architecture and Pi Browser detection
+</div>
 
-## 🔄 What's Updated
+---
 
-All examples have been updated to implement the Pi Browser detection pattern from the [Pi Browser Detection Guide](Pi-Browser-Detection).
+## 🔄 What's New & Improved
 
-### Key Improvements
+> **🎯 All examples now include hybrid app support with smart Pi Browser detection**
 
-* ✅ **No more immediate authentication** - Apps now wait for user interaction
-* ✅ **Pi Browser detection** - Smart detection using `Pi.getPiHostAppInfo()` with fallbacks
-* ✅ **Graceful fallbacks** - Clean UI for non-Pi Browser users
-* ✅ **Better UX** - No scary authentication popups in regular browsers
+<div style="background: #f0f8ff; padding: 20px; border-left: 4px solid #4a90e2; margin: 20px 0; color: #333;">
 
-## 📁 Examples
+**✨ Key Improvements:**
+- ✅ **Smart Detection** - Pi Browser detection using `Pi.getPiHostAppInfo()` with fallbacks
+- ✅ **User-Initiated Auth** - No more scary popups, authentication only when users choose
+- ✅ **Graceful Fallbacks** - Professional UI for non-Pi Browser users  
+- ✅ **Better UX** - Seamless experience across all environments
 
-### 1. Basic Login and Pay
+</div>
 
-**Before:** Called `Pi.authenticate()` immediately on page load
-**After:** Detects Pi Browser first, shows login button only in Pi Browser, provides fallback UI for regular browsers
+**🔗 Related:** See our [Pi Browser Detection Guide](Pi-Browser-Detection) for implementation details
+
+---
+
+## 📁 Featured Examples
+
+<table>
+  <tr>
+    <th>🚀 Example</th>
+    <th>📝 Description</th>
+    <th>🎯 Features</th>
+    <th>💼 Use Case</th>
+  </tr>
+  <tr>
+    <td><strong><a href="#basic-login-pay">Basic Login & Pay</a></strong></td>
+    <td>Simple authentication and payments</td>
+    <td>Auth, Payments, Detection</td>
+    <td>Getting started, prototypes</td>
+  </tr>
+  <tr>
+    <td><strong><a href="#python-subscriptions">Python Subscriptions</a></strong></td>
+    <td>Flask backend with hybrid frontend</td>
+    <td>Full-stack, API integration</td>
+    <td>SaaS, subscription services</td>
+  </tr>
+  <tr>
+    <td><strong><a href="#full-sdk-demo">Full SDK Demo</a></strong></td>
+    <td>Comprehensive Pi features showcase</td>
+    <td>All SDK methods, best practices</td>
+    <td>Learning, reference implementation</td>
+  </tr>
+</table>
+
+---
+
+## 🚀 Basic Login & Pay {#basic-login-pay}
+
+> **🎯 Perfect starting point:** Simple authentication and payment integration with hybrid support
+
+<div style="background: #f8f9fa; padding: 15px; border-left: 4px solid #28a745; margin: 15px 0; color: #333;">
+
+**📋 What This Example Shows:**
+- Smart Pi Browser detection before authentication
+- User-initiated login (no scary popups)
+- Graceful fallback UI for regular browsers
+- Simple payment integration
+
+</div>
+
+### 🔄 Before vs After
+
+<table>
+  <tr>
+    <th>❌ Old Approach</th>
+    <th>✅ New Hybrid Approach</th>
+  </tr>
+  <tr>
+    <td>Called <code>Pi.authenticate()</code> on page load</td>
+    <td>Detects Pi Browser first, then shows login option</td>
+  </tr>
+  <tr>
+    <td>Broke in regular browsers</td>
+    <td>Works everywhere with appropriate UI</td>
+  </tr>
+  <tr>
+    <td>Scary authentication popups</td>
+    <td>User-initiated authentication flow</td>
+  </tr>
+</table>
+
+### 💻 Implementation
+
+<details>
+<summary><strong>Complete Example Code</strong></summary>
 
 ```javascript
-// Updated basic-login-and-pay/app.js
+// app.js - Modern hybrid approach
 async function initApp() {
+  // 1. Initialize Pi SDK
+  Pi.init({ version: "2.0", sandbox: true });
+  
+  // 2. Detect Pi Browser environment
   const isPiBrowser = await detectPiBrowser();
   
   if (!isPiBrowser) {
-    document.getElementById('app').innerHTML = `
-      <div class="fallback">
-        <h2>Pi Login Available in Pi Browser</h2>
-        <p>For full functionality, open this app in Pi Browser:</p>
-        <a href="https://pinet.com/YOUR_APP">Open in Pi Browser</a>
-      </div>
-    `;
+    // 3a. Show fallback for regular browsers
+    showFallbackUI();
     return;
   }
+  
+  // 3b. Enable Pi features for Pi Browser users
+  enablePiFeatures();
+}
 
+function showFallbackUI() {
+  document.getElementById('app').innerHTML = `
+    <div class="fallback-container">
+      <h2>🥧 Pi Login Available in Pi Browser</h2>
+      <p>For full functionality including payments and Pi authentication:</p>
+      
+      <div class="cta-section">
+        <a href="https://pinet.com/YOUR_APP" class="pi-button">
+          Open in Pi Browser
+        </a>
+      </div>
+      
+      <div class="info-section">
+        <h3>What you'll get in Pi Browser:</h3>
+        <ul>
+          <li>✅ Secure Pi Network authentication</li>
+          <li>✅ Pi cryptocurrency payments</li>
+          <li>✅ Full app functionality</li>
+        </ul>
+      </div>
+    </div>
+  `;
+}
+
+function enablePiFeatures() {
   // Show Pi Browser-specific UI
-  document.getElementById('login-btn').style.display = 'block';
+  document.getElementById('login-section').style.display = 'block';
   document.getElementById('login-btn').onclick = handleLogin;
 }
 
 async function handleLogin() {
   try {
     const auth = await Pi.authenticate(['payments'], onIncompletePaymentFound);
-    document.getElementById('user-info').textContent = `Welcome, ${auth.user.uid}!`;
-    document.getElementById('pay-btn').style.display = 'block';
+    console.log('✅ Authentication successful:', auth);
+    
+    // Update UI for logged-in user
+    document.getElementById('user-info').innerHTML = `
+      <h3>Welcome!</h3>
+      <p>User ID: ${auth.user.uid}</p>
+    `;
+    
+    // Show payment option
+    document.getElementById('payment-section').style.display = 'block';
   } catch (error) {
-    console.error('Login failed:', error);
+    console.error('❌ Login failed:', error);
+  }
+}
+
+async function handlePayment() {
+  try {
+    const payment = await Pi.createPayment({
+      amount: 1.0,
+      memo: "Test payment",
+      metadata: { example: true }
+    }, {
+      onReadyForServerApproval: function(paymentId) {
+        console.log('Payment ready for approval:', paymentId);
+      },
+      onReadyForServerCompletion: function(paymentId, txid) {
+        console.log('Payment ready for completion:', paymentId, txid);
+      },
+      onCancel: function(paymentId) {
+        console.log('Payment cancelled:', paymentId);
+      },
+      onError: function(error, payment) {
+        console.error('Payment error:', error);
+      }
+    });
+  } catch (error) {
+    console.error('❌ Payment failed:', error);
+  }
+}
+
+function onIncompletePaymentFound(payment) {
+  console.log('Found incomplete payment:', payment);
+  // Handle incomplete payment logic here
+}
+
+// Initialize app when DOM is ready
+document.addEventListener('DOMContentLoaded', initApp);
+```
+
+**HTML Structure:**
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pi Network Example - Login & Pay</title>
+    <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+</head>
+<body>
+    <div id="app">
+        <div id="login-section" style="display: none;">
+            <button id="login-btn">Login with Pi</button>
+        </div>
+        
+        <div id="user-info" style="display: none;"></div>
+        
+        <div id="payment-section" style="display: none;">
+            <button onclick="handlePayment()">Make Payment (1 Pi)</button>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
+```
+
+</details>
   }
 }
 

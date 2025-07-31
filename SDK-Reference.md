@@ -1,63 +1,153 @@
-**Pi Network SDK Reference**
+# ⚡ Pi Network SDK Reference
 
-**Table of Contents**
+<div align="center">
+  <strong>Complete JavaScript SDK for Pi Network integration</strong>
+  <br><br>
+  Build powerful Pi Network apps with authentication, payments, and native device features
+</div>
 
-*   [Introduction](#Introduction)
-*   [Installation](#Installation)
-*   [Usage](#Usage)
-*   [Sandbox Environment](#Sandbox-Environment)
-*   [Functions and Methods](#Functions-and-Methods)
-*   [Code Examples](#code-examples)
+---
 
-Introduction
-------------
+## 📋 Table of Contents
 
-The Pi Network SDK is a JavaScript library that allows developers to integrate Pi Network features into their web applications. The SDK provides a set of methods that can be used to authenticate users, create payments, open share dialogs, and more.
+- [🚀 Quick Start](#-quick-start)
+- [📦 Installation](#-installation)
+- [🔧 Initialization](#-initialization)
+- [🧪 Sandbox Environment](#-sandbox-environment)
+- [📚 API Methods](#-api-methods)
+- [💡 Code Examples](#-code-examples)
 
-Installation
-------------
+---
 
-To install the Pi Network SDK, add the following script tag to your HTML document:
+# 🚀 Quick Start
+
+> **🎯 New to Pi SDK?** Get up and running in minutes
+
+The Pi Network SDK enables seamless integration with Pi Network features in your web applications. Perfect for:
+
+- 🔐 **User Authentication** - Secure Pi Network login
+- 💰 **Payment Processing** - Pi cryptocurrency transactions  
+- 📱 **Native Features** - Device-specific functionality
+- 🤝 **Social Features** - Conversations and sharing
+
+---
+
+# 📦 Installation
+
+## Method 1: CDN (Recommended)
+
+Add the SDK script to your HTML document:
+
 ```html
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 ```
 
-Usage
------
+## Method 2: Self-hosted
 
-Once the SDK is installed, you can initialize Pi:
-```javascript
-Pi.init({ version: "2.0", sandbox: false }); //Set sandbox to true if deploying in a sandbox enviroment
+Download and host the SDK file on your server:
+
+```html
+<script src="/path/to/pi-sdk.js"></script>
 ```
 
-The `Pi` class provides a number of methods that can be used to interact with Pi Network. For example, to authenticate a user, you can use the `authenticate` method:
+> **⚠️ Important:** Always use the official CDN or verify integrity of self-hosted files
+
+---
+
+# 🔧 Initialization
+
+## Basic Setup
+
+Initialize the Pi SDK in your application:
+
 ```javascript
-// Authenticate the user, and get permission to request payments from them:
-const scopes = ['payments'];
-
-// Read more about this callback in the SDK reference:
-function onIncompletePaymentFound(payment) { /* ... */ };
-
-Pi.authenticate(scopes, onIncompletePaymentFound).then(function(auth) {
-    console.log(`Hi there! You're ready to make payments!`);
-}).catch(function(error) {
-    console.error(error);
+// Initialize Pi SDK
+Pi.init({ 
+  version: "2.0", 
+  sandbox: false  // Set to true for development/testing
 });
 ```
 
-Sandbox Environment
--------------------
+## 🌐 Hybrid App Setup (Recommended)
 
-(Development)
+For modern hybrid applications that work in both Web2 and Web3 environments:
 
-*   **Purpose:** The sandbox allows you to test and develop your app in a simulated environment before deploying it to production.
-*   **Configuration:**
-    *   Set the `sandbox: true` flag in your SDK initialization.
-    *   Obtain your Sandbox URL from the Developer Portal.
-*   **Sandbox Authorization:** Follow these steps:
-    1.  Open the Pi App on your mobile device.
-    2.  Navigate to Pi Utilities.
-    3.  Click "Authorize Sandbox" and follow the instructions.
+```javascript
+// Modern hybrid initialization
+async function initializePiApp() {
+  // 1. Initialize SDK
+  Pi.init({ version: "2.0", sandbox: false });
+  
+  // 2. Detect Pi Browser (see Pi Browser Detection guide)
+  const isPiBrowser = await detectPiBrowser();
+  
+  if (!isPiBrowser) {
+    // Show fallback UI for regular browsers
+    showWebFallback();
+    return;
+  }
+  
+  // 3. Enable Pi features for Pi Browser users
+  enablePiFeatures();
+}
+```
+
+> **💡 Pro Tip:** Check out our [Pi Browser Detection Guide](Pi-Browser-Detection) for complete hybrid app implementation
+
+---
+
+# 🧪 Sandbox Environment
+
+> **🔬 Perfect your app before going live**
+
+<div style="background: #fff3cd; padding: 15px; border-left: 4px solid #ffc107; margin: 15px 0; color: #333;">
+<strong>🎯 Development Mode</strong><br>
+Use sandbox mode to test your Pi Network integration without real transactions or user impact.
+</div>
+
+## 🛠️ Setup & Configuration
+
+### 1. Enable Sandbox Mode
+
+```javascript
+Pi.init({ 
+  version: "2.0", 
+  sandbox: true  // ✅ Enable for development
+});
+```
+
+### 2. Get Sandbox Credentials
+
+1. **Open Pi Mining App** on your mobile device
+2. **Navigate to Pi Utilities** section  
+3. **Select "Authorize Sandbox"** 
+4. **Follow the authorization instructions**
+5. **Copy your sandbox URL from Developer Portal**
+
+### 3. Test Environment Benefits
+
+<table>
+  <tr>
+    <th>🎯 Feature</th>
+    <th>📝 Description</th>
+    <th>✅ Benefits</th>
+  </tr>
+  <tr>
+    <td><strong>Safe Testing</strong></td>
+    <td>Simulate all Pi features</td>
+    <td>No real Pi transactions, no user impact</td>
+  </tr>
+  <tr>
+    <td><strong>User Authentication</strong></td>
+    <td>Test login flows</td>
+    <td>Real Pi accounts, isolated app scope</td>
+  </tr>
+  <tr>
+    <td><strong>Payment Flows</strong></td>
+    <td>End-to-end payment testing</td>
+    <td>Same API, simulated blockchain</td>
+  </tr>
+</table>
 
 Functions and Methods
 ---------------------

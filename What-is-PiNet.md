@@ -1,31 +1,97 @@
-# PiNet
+# 🌍 What is PiNet?
 
-PiNet is a platform that allows anyone to browse, view and share select Pi Apps on any browser of their choice and on any device, bridging the gap between the Web2 and Web3 world and improving accessibility to the Pi ecosystem for Pioneers and non-Pioneers alike.
+<div align="center">
+  <strong>Bridge the gap between Web2 and Web3 with universal Pi app accessibility</strong>
+  <br><br>
+  Make your Pi Network applications accessible to everyone, anywhere, on any browser
+</div>
 
-## What Is PiNet
+---
 
-For developers, share and show your app through PiNet to onboard non-Pioneer users to your app. Nearly any Mainnet Ecosystem app found on the Pi Browser now has the potential to be accessible on Chrome, Safari, Brave, and any other conventional internet browser that conforms to the standard http protocol.
+## 🎯 Overview
 
-PiNet achieves this by giving Pi applications a unique URL which can be accessed by anyone through PiNet in the Browser of their choice.
+> **🚀 PiNet enables universal access to Pi Network applications across all browsers and devices**
 
-## To Create a PiNet URL
+<div style="background: #f0f8ff; padding: 20px; border-left: 4px solid #4a90e2; margin: 20px 0; color: #333;">
 
-There are a few steps that need completed in order to register for and allow users to start using your application through a PiNet URL.
+**What PiNet Does:**
+- 🌐 Makes Pi apps accessible on **Chrome, Safari, Firefox** and all standard browsers
+- 📱 Works on **desktop, mobile, and tablet** devices  
+- 🔗 Provides unique URLs for **easy sharing and discovery**
+- 🌉 **Bridges Web2 and Web3** for broader ecosystem reach
 
-**To be eligible to register for a PiNet URL the application must be listed in the Ecosystem App**
+</div>
 
-1. The application needs to register for a PiNet subdomain within the Developer Portal.
+### 🎯 For Developers
 
-2. On the Application Checklist in the Developer Portal there is a step for adding a "PiNet Subdomain"
-    * Complete this field with the subdomain that is desired by the application for Pioneers to access the application.
-        * Use a subdomain of the previously Verified App Domain
-        * A random 4-5 digit number will be added to the URL in order to prevent Domain Squatting. In the future, it may be possible to drop the numbers
-    * Example:
-        * Subdomain - AppExample.com
-        * PiNet URL - AppExample12345.pinet.com
+**Expand Your Reach:**
+- Share your app through PiNet to onboard non-Pioneer users
+- Nearly any Mainnet Ecosystem app can be accessible via standard HTTP
+- Get broader exposure beyond just Pi Browser users
 
-    * All URLs must comply with the Pi Trademark Guidelines
-3. At this stage the application is ready to start sharing its PiNet URL with users.
+**Key Benefits:**
+- ✅ **Universal Accessibility** - Your app works everywhere
+- ✅ **Easy Discovery** - Shareable PiNet URLs
+- ✅ **Onboarding Pipeline** - Convert Web2 users to Pi users
+- ✅ **Professional Presence** - Standard web compatibility
+
+---
+
+## 🔧 Creating Your PiNet URL
+
+> **📋 Step-by-step guide to get your app on PiNet**
+
+### Prerequisites
+
+<div style="background: #fff3cd; padding: 15px; border-left: 4px solid #ffc107; margin: 15px 0; color: #333;">
+<strong>⚠️ Requirement:</strong> Your application must be listed in the Pi Ecosystem App before registering for PiNet
+</div>
+
+### Setup Process
+
+<details>
+<summary><strong>Step 1: Register PiNet Subdomain</strong></summary>
+
+1. **Access Developer Portal**
+   - Navigate to your app's Developer Portal page
+   - Find the Application Checklist section
+
+2. **Configure PiNet Subdomain**
+   - Locate "PiNet Subdomain" field
+   - Enter your desired subdomain name
+   - Must be a subdomain of your verified App Domain
+
+</details>
+
+<details>
+<summary><strong>Step 2: URL Generation</strong></summary>
+
+**URL Structure:**
+```
+https://YourAppName12345.pinet.com
+```
+
+**Important Notes:**
+- A random 4-5 digit number is added to prevent domain squatting
+- Numbers may be removable in future updates
+- All URLs must comply with Pi Trademark Guidelines
+
+**Example:**
+- Your Domain: `AppExample.com`
+- PiNet URL: `AppExample12345.pinet.com`
+
+</details>
+
+<details>
+<summary><strong>Step 3: Launch & Share</strong></summary>
+
+Once configured, your PiNet URL is ready to use:
+- ✅ Share with users on social media
+- ✅ Include in marketing materials  
+- ✅ Enable universal app access
+- ✅ Monitor traffic and conversions
+
+</details>
 
 # PiNet User Flow
 

@@ -1,53 +1,185 @@
-# Pi Network API Reference
+# 🔌 Pi Network API Reference
 
-**Table of Contents**
-* [Making API Calls](#making-api-calls)
-* [Authorization](#authorization)
-* [Available API Endpoints](#available-api-endpoints)
+<div align="center">
+  <strong>Complete reference for Pi Network REST API endpoints</strong>
+  <br><br>
+  Integrate with Pi Network's backend services for authentication, payments, and user data
+</div>
 
-# Making API Calls
+---
 
-This document outlines how to make authorized API calls to the Pi Network servers.
+## 📋 Table of Contents
 
-## Authorization
+- [🚀 Quick Start](#-quick-start)
+- [🔐 Authorization Methods](#-authorization-methods)
+- [👤 User Endpoints](#-user-endpoints)
+- [💰 Payment Endpoints](#-payment-endpoints)
+- [📊 Response Types](#-response-types)
 
-All API requests require either an Access Token (Bearer Token) or a Server API Key for authentication.
+---
 
-* **Access Token (Bearer Token):** Used for endpoints that require user-specific data. 
-   * Include in the header: `Authorization: Bearer YOUR_ACCESS_TOKEN`
-   * See [Authorization: Access Token](Authorization#access-token-bearer-token) 
-* **Server API Key:** Used for endpoints with app-level data.
-   * Include in the header: `Authorization: YOUR_API_KEY`
-   * See [Authorization: Key](Authorization#server-api-key-authorization-key)
+# 🚀 Quick Start
 
-# /me
+> **💡 New to Pi Network APIs?** Start here for the essentials
 
-This endpoint provides verified Pioneer information associated with the provided Access Token.
+## 🔗 Base URL
+```
+https://api.minepi.com/v2/
+```
 
-**URL:** GET https://api.minepi.com/v2/me
+## 📝 Basic Request Structure
 
-**Authorization:** Access Token (Bearer Token) [See Access Token Documentation](Authorization#access-token-bearer-token)
+All API requests to Pi Network follow this pattern:
 
-**Returns:** UserDTO object [See UserDTO Documentation](Types#userdto-object)
+```bash
+curl -X GET "https://api.minepi.com/v2/ENDPOINT" \
+     -H "Authorization: METHOD YOUR_TOKEN" \
+     -H "Content-Type: application/json"
+```
 
-**Purpose**
+---
 
-* **Retrieve Pioneer UID:** Obtain the app-specific unique identifier for the authenticated Pioneer. 
-* **Get Pioneer Username:** Access the Pioneer's Pi Network username (if the `username` scope was granted during authentication).
+# 🔐 Authorization Methods
 
-**Example Code (Python)**
+> **⚠️ Security Notice:** All API requests require proper authentication. Choose the method based on your use case.
+
+<table>
+  <tr>
+    <th>🔑 Method</th>
+    <th>📝 Use Case</th>
+    <th>🔧 Header Format</th>
+    <th>📚 Documentation</th>
+  </tr>
+  <tr>
+    <td><strong>Access Token</strong></td>
+    <td>User-specific operations</td>
+    <td><code>Authorization: Bearer YOUR_TOKEN</code></td>
+    <td><a href="Authorization#access-token-bearer-token">📖 Guide</a></td>
+  </tr>
+  <tr>
+    <td><strong>Server API Key</strong></td>
+    <td>App-level operations</td>
+    <td><code>Authorization: YOUR_API_KEY</code></td>
+    <td><a href="Authorization#server-api-key-authorization-key">📖 Guide</a></td>
+  </tr>
+</table>
+
+### 🎯 Quick Reference
+
+**When to use Access Tokens:**
+- Getting user profile data
+- User-specific payment queries
+- Any operation requiring user consent
+
+**When to use API Keys:**
+- Server-side payment processing
+- App-level statistics
+- Administrative operations
+
+---
+
+# 👤 User Endpoints
+
+## 🔍 GET /me
+
+> **📋 Get authenticated user information**
+
+### 🔧 Usage in Your Application
+
+<div style="background: #f8f9fa; padding: 15px; border-left: 4px solid #28a745; margin: 15px 0; color: #333;">
+
+**Implementation Notes:**
+- Always validate the access token before processing requests
+- Handle expired tokens gracefully with proper error responses
+- Store sensitive operations server-side, never in frontend JavaScript
+
+</div>
+
+### 🎯 Purpose
+
+This endpoint provides verified Pioneer information for the authenticated user.
+
+- ✅ **Get Pioneer UID** - Unique app-specific identifier
+- ✅ **Access Username** - Pi Network username (requires `username` scope)
+- ✅ **Verify Authentication** - Confirm user identity
+
+### 📝 Example Implementation
+
+<details>
+<summary><strong>Python Example</strong></summary>
+
 ```python
 import requests
 
-access_token = "accessToken_Obtained_from_App_Frontend"  # Replace with your token
-header = {"Authorization": "Bearer " + access_token}
-response = requests.get("[https://api.minepi.com/v2/me](https://api.minepi.com/v2/me)", headers=header)
+# Replace with actual token from frontend authentication
+access_token = "accessToken_Obtained_from_App_Frontend"
+headers = {"Authorization": f"Bearer {access_token}"}
+
+response = requests.get("https://api.minepi.com/v2/me", headers=headers)
 
 if response.status_code == 200:
-    userDTO = response.json()
-    print("Success!")
-    print("Pioneer UID:", userDTO['uid'])
-    print("Pioneer Username:", userDTO['username'])  # If 'username' scope was granted
+    user_data = response.json()
+    print("✅ Authentication successful!")
+    print(f"Pioneer UID: {user_data['uid']}")
+    
+    # Username only available if 'username' scope was granted
+    if 'username' in user_data:
+        print(f"Pioneer Username: {user_data['username']}")
+else:
+    print(f"❌ Error {response.status_code}: {response.text}")
+```
+
+</details>
+
+<details>
+<summary><strong>JavaScript Example</strong></summary>
+
+```javascript
+// Frontend - after Pi.authenticate()
+async function getUserInfo(accessToken) {
+  try {
+    const response = await fetch('https://api.minepi.com/v2/me', {
+      method: 'GET',
+      headers: {
+        'Authorization': `Bearer ${accessToken}`,
+        'Content-Type': 'application/json'
+      }
+    });
+
+    if (response.ok) {
+      const userData = await response.json();
+      console.log('✅ User authenticated:', userData);
+      return userData;
+    } else {
+      console.error('❌ Authentication failed:', response.status);
+    }
+  } catch (error) {
+    console.error('❌ Request failed:', error);
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><strong>cURL Example</strong></summary>
+
+```bash
+curl -X GET "https://api.minepi.com/v2/me" \
+     -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
+     -H "Content-Type: application/json"
+```
+
+</details>
+
+### 📊 Response Format
+
+```json
+{
+  "uid": "unique_pioneer_identifier",
+  "username": "pioneer_username"  // Only if 'username' scope granted
+}
+```
 else:
     print("Error:", response.status_code)
     print(response.text) 
