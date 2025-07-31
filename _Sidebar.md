@@ -41,8 +41,7 @@
 ---
 
 ## 📑 **Resources & Whitepapers**
-- [**📄 Original Whitepaper**](https://minepi.com/white-paper/) - Pi Network foundations
-- [**📊 Updated Whitepaper**](https://pinetwork-official.medium.com/pi-whitepaper-chapters-mainnet-token-model-mining-and-roadmap-19f4a6774e71) - Mainnet & tokenomics
+- [**📄 Whitepaper**](https://minepi.com/white-paper/) - Pi Network foundations
 
 ---
 
